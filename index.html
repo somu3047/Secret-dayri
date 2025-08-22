@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Diary</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📔 My Diary</div>
+    <div class="actions">
+      <button id="searchBtn" title="Search">🔎</button>
+      <button id="exportBtn" title="Export">⬇️</button>
+      <button id="importBtn" title="Import">⬆️</button>
+      <button id="themeToggle" title="Toggle theme">🌓</button>
+      <button id="lockBtn" title="Lock/Unlock">🔐</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <input type="date" id="dateFilter"/>
+        <button id="newEntryBtn">＋ New</button>
+      </div>
+      <ul id="entryList" class="entry-list"></ul>
+    </aside>
+
+    <section class="editor">
+      <div id="authGate" class="auth hidden">
+        <h2>Set a Passcode (optional)</h2>
+        <p>If you set a passcode, it will be required to view your diary on this device. It is stored locally (hashed). This is not bank‑level security, but keeps casual snoopers out.</p>
+        <input type="password" id="newPass1" placeholder="New passcode (optional)"/>
+        <input type="password" id="newPass2" placeholder="Confirm passcode"/>
+        <button id="setPassBtn">Save & Continue</button>
+        <p class="muted">Skip by leaving blank and pressing Save.</p>
+      </div>
+
+      <div id="editorUI">
+        <div class="meta">
+          <input type="text" id="title" placeholder="Title" />
+          <select id="mood">
+            <option value="">Mood</option>
+            <option>😊 Happy</option>
+            <option>😌 Calm</option>
+            <option>😢 Sad</option>
+            <option>😤 Angry</option>
+            <option>🤩 Excited</option>
+            <option>😴 Tired</option>
+          </select>
+          <input type="date" id="dateField"/>
+        </div>
+
+        <textarea id="content" placeholder="Write about your day..."></textarea>
+
+        <div class="attachments">
+          <label class="fileLabel">
+            📷 Add photos
+            <input type="file" id="imageInput" accept="image/*" multiple hidden />
+          </label>
+          <div id="imagePreview" class="image-grid"></div>
+        </div>
+
+        <div class="controls">
+          <button id="saveBtn">💾 Save</button>
+          <button id="deleteBtn" class="danger">🗑️ Delete</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <dialog id="searchDialog">
+    <form method="dialog" id="searchForm">
+      <h3>Search</h3>
+      <input type="text" id="searchInput" placeholder="Search title or text..." />
+      <div id="searchResults" class="search-results"></div>
+      <menu>
+        <button value="cancel">Close</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="importDialog">
+    <h3>Import Backup</h3>
+    <input type="file" id="importFile" accept="application/json"/>
+    <menu>
+      <button id="performImportBtn">Import</button>
+      <button id="cancelImportBtn">Cancel</button>
+    </menu>
+  </dialog>
+
+  <dialog id="passcodeDialog">
+    <h3>Enter Passcode</h3>
+    <input type="password" id="passInput" placeholder="Passcode"/>
+    <menu>
+      <button id="unlockBtn">Unlock</button>
+    </menu>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
